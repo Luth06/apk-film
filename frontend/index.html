@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APK FILM — Daily, Duel 5 Film & Misteri Ekspresi</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>🎬 APK FILM</h1>
+        <p class="subtitle">Tebak film dari potongan adegan + radar Panas-Dingin tahun &amp; genre.</p>
+      </div>
+      <div class="stats">
+        <div class="stat-box">
+          <span class="stat-label">Streak</span>
+          <strong id="streakValue">0</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Rekor</span>
+          <strong id="bestStreakValue">0</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Benar</span>
+          <strong id="winsValue">0</strong>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigasi 4 Mode -->
+    <nav class="mode-nav" aria-label="Pilih mode permainan">
+      <button type="button" class="mode-btn active" data-mode="daily">📅 Daily Challenge</button>
+      <button type="button" class="mode-btn" data-mode="gauntlet">⚔️ Duel 5 Film</button>
+      <button type="button" class="mode-btn" data-mode="endless">♾️ Mode Bebas</button>
+      <button type="button" class="mode-btn" data-mode="mystery">🕵️ Bonus Misteri</button>
+    </nav>
+
+    <!-- Bar Info Mode (Daily / Gauntlet) -->
+    <section id="modeBanner" class="mode-banner hidden"></section>
+
+    <!-- PANEL GAME UTAMA (Daily / Gauntlet / Endless) -->
+    <main id="mainGameCard" class="game-card">
+      <div class="scene-stage">
+        <img id="sceneImage" src="" alt="Potongan adegan film" />
+        <span id="shotTagBadge" class="shot-tag-badge hidden"></span>
+        <div id="sceneOverlay" class="scene-overlay hidden">Memuat adegan...</div>
+      </div>
+
+      <div id="sceneTabs" class="scene-tabs"></div>
+
+      <div id="hintsPanel" class="hints-panel hidden">
+        <div class="hints-title">Petunjuk Terbuka:</div>
+        <div id="hintsContent" class="hints-content"></div>
+      </div>
+
+      <form id="guessForm" class="guess-area" autocomplete="off">
+        <div class="input-wrapper">
+          <input
+            type="text"
+            id="guessInput"
+            placeholder="Ketik judul film di sini..."
+            aria-label="Ketik judul film"
+            aria-autocomplete="list"
+          />
+          <ul id="autocompleteList" class="autocomplete-list hidden"></ul>
+        </div>
+        <div class="action-buttons">
+          <button type="submit" id="submitBtn" class="btn-primary">Tebak</button>
+          <button type="button" id="skipBtn" class="btn-secondary">Lewati (+Hint)</button>
+        </div>
+      </form>
+
+      <div id="feedbackMsg" class="feedback-msg hidden"></div>
+
+      <div class="attempts-section">
+        <div class="attempts-header">
+          <span>Percobaan &amp; Radar Panas-Dingin</span>
+          <span id="attemptsCounter">0 / 5</span>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </div>
+
+      <section id="resultBanner" class="result-banner hidden">
+        <div id="resultStatus" class="result-status"></div>
+        <div class="answer-card">
+          <div id="answerPosterWrap" class="answer-poster"></div>
+          <div class="answer-info">
+            <h2 id="answerTitle"></h2>
+            <div id="answerMeta" class="answer-meta"></div>
+            <p id="answerOverview" class="answer-overview"></p>
+            <div class="result-actions">
+              <button type="button" id="copyResultBtn" class="btn-secondary hidden">📋 Salin Kartu Emoji</button>
+              <button type="button" id="nextRoundBtn" class="btn-primary">Film Berikutnya →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ringkasan Akhir Duel 5 Film -->
+      <section id="gauntletSummary" class="gauntlet-summary hidden">
+        <h2>🏆 Hasil Akhir Duel 5 Film</h2>
+        <p id="gauntletScoreText" class="gauntlet-score-text"></p>
+        <div id="gauntletEmojiGrid" class="gauntlet-emoji-grid"></div>
+        <div class="result-actions">
+          <button type="button" id="copyGauntletScoreBtn" class="btn-primary">📋 Salin Skor Duel</button>
+          <button type="button" id="copyGauntletLinkBtn" class="btn-secondary">🔗 Salin Link Tantang Teman</button>
+          <button type="button" id="newGauntletBtn" class="btn-secondary">🎲 Buat Duel Baru</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- PANEL RONDE BONUS: MISTERI EKSPRESI -->
+    <main id="mysteryCard" class="game-card hidden">
+      <div class="mystery-intro">
+        <h2>🕵️ Ronde Bonus: Misteri Ekspresi</h2>
+        <p>176 potongan wajah film ini belum punya kunci jawaban resmi. Bantu komunitas melabelinya—judul dengan minimal <strong>3 suara sama</strong> akan menjadi konsensus!</p>
+      </div>
+
+      <div class="scene-stage mystery-stage">
+        <img id="mysteryImage" src="" alt="Gambar misteri ekspresi film" />
+        <div id="mysteryOverlay" class="scene-overlay hidden">Memuat gambar misteri...</div>
+      </div>
+
+      <div id="mysteryMetaBar" class="mystery-meta-bar"></div>
+
+      <form id="mysteryForm" class="guess-area" autocomplete="off">
+        <div class="input-wrapper">
+          <input
+            type="text"
+            id="mysteryInput"
+            placeholder="Menurutmu ini dari film apa?"
+            aria-label="Tebak judul film misteri"
+            aria-autocomplete="list"
+          />
+          <ul id="mysteryAutocomplete" class="autocomplete-list hidden"></ul>
+        </div>
+        <div class="action-buttons">
+          <button type="submit" id="mysteryVoteBtn" class="btn-primary">Kirim Suara</button>
+          <button type="button" id="mysterySkipBtn" class="btn-secondary">Gambar Lain →</button>
+        </div>
+      </form>
+
+      <div id="mysteryError" class="feedback-msg hidden"></div>
+
+      <section id="mysteryVotesBox" class="mystery-votes-box hidden">
+        <div id="mysteryConsensusBadge" class="consensus-badge hidden"></div>
+        <h3>Suara Komunitas untuk Adegan Ini:</h3>
+        <div id="mysteryVotesList" class="votes-list"></div>
+        <button type="button" id="mysteryNextBtn" class="btn-primary" style="margin-top: 0.9rem;">
+          Lanjut Gambar Misteri Berikutnya →
+        </button>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
