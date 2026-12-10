@@ -2,8 +2,6 @@
 
 **APK FILM** adalah aplikasi web game kuis tebak judul film berbasis potongan adegan (ala *Framed.wtf*) yang dilengkapi fitur **Autocomplete** (45.000+ judul film), **Radar Panas-Dingin** (perbandingan tahun rilis & genre), urutan adegan **Director's Cut**, **Daily Challenge**, **Duel 5 Film (Shareable Gauntlet)**, serta **Ronde Bonus: Misteri Ekspresi** berbasis *crowdsourcing* komunitas.
 
-> **Catatan Penting untuk AI / Kolaborator Berikutnya:**
-> Baca juga file [`AI_CONTEXT.md`](./AI_CONTEXT.md) sebelum memodifikasi kode. Proyek ini **sudah mengalami pivot** dari konsep awal (*Visual Search AI* pakai CLIP + FAISS) menjadi **Game Kuis Tebak Film** yang ringan tanpa dependensi AI/ML di runtime backend (`fastapi` + `uvicorn` saja).
 
 ---
 
